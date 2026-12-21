@@ -1,0 +1,725 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A.M¹⁷ | Une surprise pour toi</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: radial-gradient(circle, #241b16, #080706 75%);
+  color: #f5d58b;
+  font-family: Georgia, serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  text-align: center;
+}
+
+section {
+  min-height: 100vh;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 25px 15px;
+  position: relative;
+}
+
+section.active {
+  display: flex;
+}
+
+.brand {
+  font-size: 36px;
+  letter-spacing: 5px;
+  color: #e9bd64;
+  text-shadow: 0 0 20px #c18b36;
+  margin-bottom: 15px;
+}
+
+.subtitle {
+  color: #d5c5a4;
+  font-style: italic;
+  margin-bottom: 35px;
+}
+
+.envelope {
+  width: min(320px, 85vw);
+  height: 205px;
+  position: relative;
+  background: linear-gradient(135deg, #17120d, #302216);
+  border: 2px solid #c69b4e;
+  border-radius: 5px;
+  box-shadow: 0 0 35px #bd8c3a55;
+  cursor: pointer;
+  transition: transform 0.5s;
+}
+
+.envelope:hover {
+  transform: scale(1.04);
+}
+
+.envelope::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, transparent 49%, #9c7336 50%, transparent 51%);
+  opacity: 0.8;
+}
+
+.envelope::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(35deg, transparent 49%, #9c7336 50%, transparent 51%);
+  opacity: 0.8;
+}
+
+.seal {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #e8c77d, #936426);
+  color: #211509;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  font-weight: bold;
+  box-shadow: 0 0 20px #e5bd70;
+}
+
+.instruction {
+  margin-top: 28px;
+  color: #e7d5b4;
+  font-size: 14px;
+}
+
+footer {
+  margin-top: 35px;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #ad956b;
+}
+
+/* Papillons */
+
+.butterfly {
+  position: fixed;
+  z-index: 20;
+  pointer-events: none;
+  font-size: 25px;
+  animation: fly 4s ease-in-out forwards;
+}
+
+@keyframes fly {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  20% { opacity: 1; }
+  100% {
+    transform: translate(var(--x), -100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.spark {
+  position: fixed;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #f5d58b;
+  box-shadow: 0 0 12px #ffd36b;
+  pointer-events: none;
+  animation: sparkle 1.5s ease-out forwards;
+}
+
+@keyframes sparkle {
+  to {
+    transform: translate(var(--x), var(--y)) scale(0);
+    opacity: 0;
+  }
+}
+
+/* Bouquet */
+
+.bouquet {
+  position: relative;
+  width: 300px;
+  height: 360px;
+  margin: 15px auto;
+}
+
+.stem {
+  position: absolute;
+  width: 5px;
+  height: 170px;
+  background: linear-gradient(to right, #254b2b, #6a9d50);
+  border-radius: 50%;
+  bottom: 55px;
+  left: 50%;
+  transform-origin: bottom;
+}
+
+.stem.one { transform: rotate(-24deg); }
+.stem.two { transform: rotate(-12deg); }
+.stem.three { transform: rotate(0deg); }
+.stem.four { transform: rotate(13deg); }
+.stem.five { transform: rotate(25deg); }
+
+.flower {
+  position: absolute;
+  width: 65px;
+  height: 65px;
+  left: 50%;
+  top: 30px;
+  transform: translateX(-50%);
+}
+
+.flower.f1 { left: 23%; top: 75px; }
+.flower.f2 { left: 38%; top: 30px; }
+.flower.f3 { left: 51%; top: 10px; }
+.flower.f4 { left: 67%; top: 42px; }
+.flower.f5 { left: 80%; top: 95px; }
+
+.petal {
+  position: absolute;
+  width: 23px;
+  height: 32px;
+  left: 21px;
+  top: 0;
+  border-radius: 50% 50% 45% 45%;
+  transform-origin: 50% 32px;
+  background: var(--flower-color);
+  box-shadow: inset -3px -3px 5px #0002;
+}
+
+.petal:nth-child(1) { transform: rotate(0deg); }
+.petal:nth-child(2) { transform: rotate(45deg); }
+.petal:nth-child(3) { transform: rotate(90deg); }
+.petal:nth-child(4) { transform: rotate(135deg); }
+.petal:nth-child(5) { transform: rotate(180deg); }
+.petal:nth-child(6) { transform: rotate(225deg); }
+.petal:nth-child(7) { transform: rotate(270deg); }
+.petal:nth-child(8) { transform: rotate(315deg); }
+
+.center {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #f8cf56;
+  top: 21px;
+  left: 21px;
+  z-index: 2;
+}
+
+.wrapper {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 185px;
+  height: 150px;
+  background: linear-gradient(120deg, #d9b477, #f3d9a4, #a97c42);
+  clip-path: polygon(15% 0, 85% 0, 100% 100%, 0 100%);
+  opacity: 0.9;
+}
+
+.ribbon {
+  position: absolute;
+  z-index: 3;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #68451e;
+  font-size: 28px;
+}
+
+.message {
+  margin-top: 10px;
+  font-size: 20px;
+  color: #f3d49a;
+  font-style: italic;
+}
+
+/* Carte */
+
+.card {
+  background: linear-gradient(145deg, #21180f, #100d0a);
+  border: 1px solid #c9a45f;
+  padding: 35px 25px;
+  width: min(330px, 90vw);
+  border-radius: 12px;
+  box-shadow: 0 0 35px #b68a3c44;
+  cursor: pointer;
+}
+
+.card h2 {
+  margin-bottom: 15px;
+  font-weight: normal;
+}
+
+.card p {
+  color: #d6c6a6;
+  line-height: 1.6;
+}
+
+/* Coeur 3D */
+
+#heartContainer {
+  width: min(95vw, 500px);
+  height: 430px;
+  position: relative;
+  touch-action: none;
+}
+
+#heartContainer canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hint {
+  color: #d6c6a6;
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.finalText {
+  color: #eac77d;
+  font-size: 20px;
+  margin-top: 15px;
+  font-style: italic;
+}
+
+button {
+  margin-top: 25px;
+  background: transparent;
+  border: 1px solid #c69b4e;
+  color: #f2d18d;
+  padding: 12px 25px;
+  border-radius: 25px;
+  font-family: inherit;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ÉCRAN 1 : ENVELOPPE -->
+
+<section id="welcome" class="active">
+  <div class="brand">A.M¹⁷</div>
+  <p class="subtitle">A little gift, made with love.</p>
+
+  <div class="envelope" onclick="openEnvelope()">
+    <div class="seal">A.M</div>
+  </div>
+
+  <p class="instruction">Touchez l'enveloppe pour l'ouvrir.</p>
+  <footer>MADE WITH ♡ BY A.M¹⁷</footer>
+</section>
+
+<!-- ÉCRAN 2 : BOUQUET -->
+
+<section id="flowers">
+  <h1 class="brand">Pour toi...</h1>
+
+  <div class="bouquet">
+    <div class="stem one"></div>
+    <div class="stem two"></div>
+    <div class="stem three"></div>
+    <div class="stem four"></div>
+    <div class="stem five"></div>
+
+    <div class="flower f1" style="--flower-color:#e95d75">
+      <div class="petal"></div><div class="petal"></div>
+      <div class="petal"></div><div class="petal"></div>
+      <div class="petal"></div><div class="petal"></div>
+      <div class="petal"></div><div class="petal"></div>
+      <div class="center"></div>
+    </div>
+
+    <div class="flower f2" style="--flower-color:#f2b7c6">
+      <div class="petal"></div><div class="petal"></div>
+      <div class="petal"></div><div class="petal"></div>
+      <div class="petal"></div><div class="petal"></div>
+      <div class="petal"></div><div class="petal"></div>
+      <div class="center"></div>
+    </div>
+
+    <div class="flower f3" style="--flower-color:#e9a8d4">
+      <div class="petal"></div><div class="petal"></div>
+      <div class="petal"></div><div class="petal"></div>
+      <div class="petal"></div><div class="petal"></div>
+      <div class="petal"></div><div class="petal"></div>
+      <div class="center"></div>
+    </div>
+
+    <div class="flower f4" style="--flower-color:#f1a34b">
+      <div class="petal"></div><div class="petal"></div>
+      <div class="petal"></div><div class="petal"></div>
+      <div class="petal"></div><div class="petal"></div>
+      <div class="petal"></div><div class="petal"></div>
+      <div class="center"></div>
+    </div>
+
+    <div class="flower f5" style="--flower-color:#e95d75">
+      <div class="petal"></div><div class="petal"></div>
+      <div class="petal"></div><div class="petal"></div>
+      <div class="petal"></div><div class="petal"></div>
+      <div class="petal"></div><div class="petal"></div>
+      <div class="center"></div>
+    </div>
+
+    <div class="wrapper"></div>
+    <div class="ribbon">♡</div>
+  </div>
+
+  <p class="message">C'est à toi. ♡</p>
+  <button onclick="showCard()">Découvrir la suite</button>
+</section>
+
+<!-- ÉCRAN 3 : CARTE -->
+
+<section id="secret">
+  <div class="card" onclick="showHeart()">
+    <h2>Une petite surprise...</h2>
+    <p>
+      Il existe des choses que les mots ne peuvent
+      pas toujours expliquer.
+      <br><br>
+      Mais parfois, un cœur suffit.
+      <br><br>
+      <b>Ouvrir la surprise ♡</b>
+    </p>
+  </div>
+</section>
+
+<!-- ÉCRAN 4 : COEUR 3D -->
+
+<section id="heartScreen">
+  <h1 class="brand">A.M¹⁷</h1>
+  <p class="subtitle">Un cœur, vingt façons de le dire.</p>
+
+  <div id="heartContainer"></div>
+
+  <p class="hint">Faites glisser votre doigt pour faire tourner le cœur.</p>
+  <p class="finalText">Je t'aime, dans toutes les langues. ♡</p>
+  <button onclick="location.reload()">Recommencer</button>
+</section>
+
+<script>
+function showSection(id) {
+  document.querySelectorAll("section").forEach(s => {
+    s.classList.remove("active");
+  });
+  document.getElementById(id).classList.add("active");
+}
+
+function createButterflies() {
+  for (let i = 0; i < 18; i++) {
+    let b = document.createElement("div");
+    b.className = "butterfly";
+    b.textContent = ["🦋", "✦", "✨"][i % 3];
+    b.style.left = Math.random() * 100 + "vw";
+    b.style.bottom = "-30px";
+    b.style.setProperty("--x", (Math.random() * 180 - 90) + "px");
+    document.body.appendChild(b);
+    setTimeout(() => b.remove(), 4200);
+  }
+}
+
+function createSparkles() {
+  for (let i = 0; i < 45; i++) {
+    let s = document.createElement("div");
+    s.className = "spark";
+    s.style.left = Math.random() * 100 + "vw";
+    s.style.top = Math.random() * 100 + "vh";
+    s.style.setProperty("--x", (Math.random() * 120 - 60) + "px");
+    s.style.setProperty("--y", (Math.random() * 120 - 60) + "px");
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 1600);
+  }
+}
+
+function openEnvelope() {
+  createButterflies();
+  createSparkles();
+
+  const envelope = document.querySelector(".envelope");
+  envelope.style.transform = "scale(0.8) rotateX(60deg)";
+  envelope.style.opacity = "0";
+
+  setTimeout(() => showSection("flowers"), 1100);
+}
+
+function showCard() {
+  showSection("secret");
+}
+
+function showHeart() {
+  showSection("heartScreen");
+  if (!window.heartStarted) {
+    window.heartStarted = true;
+    setTimeout(create3DHeart, 150);
+  }
+}
+</script>
+
+<!-- THREE.JS : COEUR 3D -->
+
+<script type="module">
+import * as THREE from
+"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+
+function create3DHeart() {
+  const container = document.getElementById("heartContainer");
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color("#100b09");
+
+  const camera = new THREE.PerspectiveCamera(
+    38,
+    container.clientWidth / container.clientHeight,
+    0.1,
+    100
+  );
+  camera.position.z = 7;
+
+  const renderer = new THREE.WebGLRenderer({
+    antialias: true,
+    alpha: true
+  });
+
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(container.clientWidth, container.clientHeight);
+  container.appendChild(renderer.domElement);
+
+  scene.add(new THREE.AmbientLight(0xffffff, 2));
+
+  const goldLight = new THREE.PointLight(0xffc66d, 45, 30);
+  goldLight.position.set(3, 3, 5);
+  scene.add(goldLight);
+
+  const pinkLight = new THREE.PointLight(0xff3d74, 25, 30);
+  pinkLight.position.set(-3, -2, 4);
+  scene.add(pinkLight);
+
+  // Texture contenant les 20 traductions
+
+  const languages = [
+    "Je t'aime",
+    "I love you",
+    "Te amo",
+    "Eu te amo",
+    "Ti amo",
+    "Ich liebe dich",
+    "Ik hou van jou",
+    "Mwen renmen ou",
+    "愛してる",
+    "사랑해",
+    "我爱你",
+    "أحبك",
+    "Я тебя люблю",
+    "Σ' αγαπώ",
+    "Seni seviyorum",
+    "Nakupenda",
+    "Jag älskar dig",
+    "Kocham cię",
+    "Te iubesc",
+    "मैं तुमसे प्यार करता हूँ"
+  ];
+
+  const canvas = document.createElement("canvas");
+  canvas.width = 2048;
+  canvas.height = 1024;
+
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#3a071b";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.font = "bold 34px Georgia";
+
+  for (let y = 45; y < 1024; y += 75) {
+    for (let x = 100; x < 2048; x += 300) {
+      const phrase =
+        languages[Math.floor(Math.random() * languages.length)];
+
+      ctx.fillStyle = "#ffe1a0";
+      ctx.shadowColor = "#ffb347";
+      ctx.shadowBlur = 9;
+      ctx.fillText(phrase, x, y);
+    }
+  }
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.wrapS = THREE.RepeatWrapping;
+  texture.wrapT = THREE.RepeatWrapping;
+
+  // Surface 3D en forme de cœur
+
+  const positions = [];
+  const uvs = [];
+  const indices = [];
+
+  const rows = 100;
+  const columns = 180;
+
+  for (let i = 0; i <= rows; i++) {
+    const v = i / rows;
+    const phi = v * Math.PI;
+
+    for (let j = 0; j <= columns; j++) {
+      const u = j / columns;
+      const theta = u * Math.PI * 2;
+
+      const x =
+        16 * Math.pow(Math.sin(phi), 3) * Math.cos(theta);
+
+      const y =
+        13 * Math.cos(phi)
+        - 5 * Math.cos(2 * phi)
+        - 2 * Math.cos(3 * phi)
+        - Math.cos(4 * phi);
+
+      const z =
+        8 * Math.pow(Math.sin(phi), 3) * Math.sin(theta);
+
+      positions.push(x / 17, y / 17, z / 17);
+      uvs.push(u, v);
+    }
+  }
+
+  for (let i = 0; i < rows; i++) {
+    for (let j = 0; j < columns; j++) {
+      const a = i * (columns + 1) + j;
+      const b = a + columns + 1;
+
+      indices.push(a, b, a + 1);
+      indices.push(b, b + 1, a + 1);
+    }
+  }
+
+  const geometry = new THREE.BufferGeometry();
+
+  geometry.setAttribute(
+    "position",
+    new THREE.Float32BufferAttribute(positions, 3)
+  );
+
+  geometry.setAttribute(
+    "uv",
+    new THREE.Float32BufferAttribute(uvs, 2)
+  );
+
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+
+  const material = new THREE.MeshStandardMaterial({
+    map: texture,
+    color: 0xffffff,
+    roughness: 0.35,
+    metalness: 0.12,
+    side: THREE.DoubleSide
+  });
+
+  const heart = new THREE.Mesh(geometry, material);
+  heart.scale.set(0.23, 0.23, 0.23);
+  heart.rotation.x = Math.PI;
+  scene.add(heart);
+
+  // Rotation au doigt ou à la souris
+
+  let dragging = false;
+  let previousX = 0;
+  let previousY = 0;
+  let velocityX = 0;
+  let velocityY = 0;
+
+  function pointerDown(e) {
+    dragging = true;
+    previousX = e.clientX;
+    previousY = e.clientY;
+  }
+
+  function pointerMove(e) {
+    if (!dragging) return;
+
+    const dx = e.clientX - previousX;
+    const dy = e.clientY - previousY;
+
+    velocityY = dx * 0.008;
+    velocityX = dy * 0.008;
+
+    heart.rotation.y += velocityY;
+    heart.rotation.x += velocityX;
+
+    previousX = e.clientX;
+    previousY = e.clientY;
+  }
+
+  function pointerUp() {
+    dragging = false;
+  }
+
+  renderer.domElement.addEventListener("pointerdown", pointerDown);
+  window.addEventListener("pointermove", pointerMove);
+  window.addEventListener("pointerup", pointerUp);
+
+  // Animation continue
+
+  function animate() {
+    requestAnimationFrame(animate);
+
+    if (!dragging) {
+      heart.rotation.y += 0.004 + velocityY * 0.15;
+      heart.rotation.x += velocityX * 0.15;
+
+      velocityX *= 0.96;
+      velocityY *= 0.96;
+    }
+
+    renderer.render(scene, camera);
+  }
+
+  animate();
+
+  window.addEventListener("resize", () => {
+    const width = container.clientWidth;
+    const height = container.clientHeight;
+
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+    renderer.setSize(width, height);
+  });
+}
+
+window.create3DHeart = create3DHeart;
+</script>
+
+<script>
+function create3DHeart() {
+  window.create3DHeart();
+}
+</script>
+
+</body>
+</html>
